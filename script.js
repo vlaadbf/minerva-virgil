@@ -125,7 +125,7 @@
 
     if (fd.get("participare") === "Nu") {
       fd.set("adulti", "0"); fd.set("copii", "0");
-      fd.set("meniu", ""); fd.set("cazare", ""); fd.set("insotitori", "");
+      fd.set("meniu", ""); fd.set("cazare", "");
     }
     if (fd.get("cazare") !== "Da") fd.set("nopti", "");
     fd.delete("website");
