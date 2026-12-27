@@ -3,9 +3,11 @@
  * Se lipește în Extensii → Apps Script din foaia ta. Vezi README pentru pași.
  */
 const SHEET_NAME = "RSVP";
+// Apare când deschizi linkul /exec în browser: așa vezi ce versiune e publicată.
+const VERSIUNE = "v3 (fără însoțitori, cu nopți cazare)";
 const HEADERS = [
   "Data trimiterii", "Nume", "Participare", "Adulți", "Copii",
-  "Însoțitori", "Meniu copil", "Cazare", "Nopți cazare", "Telefon", "Mesaj",
+  "Meniu copil", "Cazare", "Nopți cazare", "Telefon", "Mesaj",
 ];
 
 function doPost(e) {
@@ -20,7 +22,6 @@ function doPost(e) {
       clean_(p.participare),
       Number(p.adulti) || 0,
       Number(p.copii) || 0,
-      clean_(p.insotitori),
       clean_(p.meniu),
       clean_(p.cazare),
       p.nopti ? Number(p.nopti) || clean_(p.nopti) : "",
@@ -35,7 +36,7 @@ function doPost(e) {
 }
 
 function doGet() {
-  return ContentService.createTextOutput("RSVP activ ✔");
+  return ContentService.createTextOutput("RSVP activ ✔ " + VERSIUNE);
 }
 
 function getSheet_() {
