@@ -73,6 +73,8 @@
 
   if (C.povesteFoto) $("#story-photo").appendChild(img(C.povesteFoto, `${C.mireasa} și ${C.mire}`));
   else $("#story-photo").remove();
+  if (C.fotoFinal) $("#photo-band").appendChild(img(C.fotoFinal, `${C.mireasa} și ${C.mire}`));
+  else $("#photo-band").remove();
 
   const storyText = $("#story-text");
   if (C.poveste && C.poveste.length) {

@@ -29,13 +29,15 @@ window.INVITATIE = {
 
   // Fotografii (se afișează alb-negru). Pune pozele voastre în folderul
   // images/ și scrie aici căile, de ex. "images/poza1.jpg".
-  // galerie = cele 3 poze de sub nume; povesteFoto = poza de lângă poveste.
+  // galerie = cele 3 poze de sub nume; povesteFoto = poza de lângă poveste;
+  // fotoFinal = poza mare de deasupra confirmării (lasă "" ca să nu apară).
   galerie: [
     "images/foto1.jpg",
     "images/foto2.jpg",
     "images/foto3.jpg",
   ],
   povesteFoto: "images/foto4.jpg",
+  fotoFinal: "images/foto5.jpg",
 
   // Nașii și părinții: fiecare familie pe rândul ei (lasă [] dacă nu vrei să apară)
   nasi: ["Diana & Adrian Todor"],
