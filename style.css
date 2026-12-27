@@ -151,8 +151,12 @@ h3 {
 /* Pe desktop poza ține exact înălțimea coloanei cu text */
 .story-photo { position: relative; min-height: 420px; }
 .story-photo img { position: absolute; inset: 0; height: 100%; object-position: 40% 0%; }
-.photo-band { max-width: 560px; margin: 0 auto; padding: 0 1.5rem; }
-.photo-band img { aspect-ratio: 4 / 5; object-position: center 20%; }
+/* Poza de deasupra confirmării, în formă de arcadă */
+.photo-band { display: flex; justify-content: center; margin: 0 auto; padding: 1rem 1.5rem 5rem; }
+.photo-band img {
+  max-width: 420px; aspect-ratio: 3 / 4.4;
+  border-radius: 999px 999px 0 0; object-position: center 45%;
+}
 .story-body { max-width: 380px; }
 .story-text p:last-child { margin-bottom: 0; }
 .story-title {
