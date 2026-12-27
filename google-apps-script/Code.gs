@@ -5,7 +5,7 @@
 const SHEET_NAME = "RSVP";
 const HEADERS = [
   "Data trimiterii", "Nume", "Participare", "Adulți", "Copii",
-  "Însoțitori", "Meniu", "Cazare", "Telefon", "Mesaj",
+  "Însoțitori", "Meniu copil", "Cazare", "Nopți cazare", "Telefon", "Mesaj",
 ];
 
 function doPost(e) {
@@ -23,6 +23,7 @@ function doPost(e) {
       clean_(p.insotitori),
       clean_(p.meniu),
       clean_(p.cazare),
+      p.nopti ? Number(p.nopti) || clean_(p.nopti) : "",
       clean_(p.telefon),
       clean_(p.mesaj),
     ]);
@@ -41,11 +42,11 @@ function getSheet_() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) sheet = ss.insertSheet(SHEET_NAME);
-  if (sheet.getLastRow() === 0) {
-    sheet.appendRow(HEADERS);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight("bold").setBackground("#e9e8e6");
-    sheet.setFrozenRows(1);
-  }
+  if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+  // Ține antetul la zi dacă se adaugă sau se redenumesc coloane.
+  sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS])
+    .setFontWeight("bold").setBackground("#e9e8e6");
+  sheet.setFrozenRows(1);
   return sheet;
 }
 

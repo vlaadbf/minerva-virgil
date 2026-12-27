@@ -41,7 +41,7 @@
         <text x="50.1" y="76.2" data-initial-bride>M</text>
         <text x="74.1" y="106.2" data-initial-groom>V</text>
       </svg>
-      <p class="eyebrow">Vă invităm la nunta</p>
+      <p class="eyebrow">Vă invităm la nunta noastră</p>
       <h1 class="names">
         <span data-bride></span><span class="amp">&amp;</span><span data-groom></span>
       </h1>
@@ -51,8 +51,8 @@
     <div class="gallery" id="gallery"></div>
 
     <section class="welcome">
-      <h2 class="title">O sărbătoare ne așteaptă…</h2>
-      <p class="welcome-text" data-message></p>
+      <h2 class="title" data-intro-title>Un moment mult așteptat</h2>
+      <div class="welcome-text" data-message></div>
       <p class="signature">Cu drag,<br /><span data-bride></span> &amp; <span data-groom></span></p>
     </section>
 
@@ -121,20 +121,23 @@
             <input type="text" name="insotitori" placeholder="ex. Ion Popescu" />
           </label>
           <label>
-            Preferințe meniu
+            Meniu copil?
             <select name="meniu">
-              <option value="Standard">Standard</option>
-              <option value="Vegetarian">Vegetarian</option>
-              <option value="Vegan">Vegan</option>
-              <option value="De post">De post</option>
+              <option value="Nu">Nu</option>
+              <option value="Da">Da</option>
             </select>
           </label>
           <label>
-            Cazare necesară?
+            Cazare necesară?*
             <select name="cazare">
               <option value="Nu">Nu</option>
               <option value="Da">Da</option>
             </select>
+            <span class="field-note">* Vă rugăm să răspundeți până pe 15 ianuarie dacă doriți să ne ocupăm noi de cazare.</span>
+          </label>
+          <label class="if-cazare hidden">
+            Câte nopți?
+            <input type="number" name="nopti" min="1" max="7" value="1" />
           </label>
         </div>
 
