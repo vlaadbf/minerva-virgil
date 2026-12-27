@@ -6,20 +6,25 @@ window.INVITATIE = {
   mire: "Virgil",
 
   // Data și ora evenimentului principal (format: AAAA-LL-ZZTHH:MM)
-  data: "2027-05-22T16:00",
+  data: "2027-05-22T17:30",
 
   // Orașul (apare sub dată, pe prima pagină)
   oras: "Întorsura Buzăului",
 
-  // Textul de bun venit („O sărbătoare ne așteaptă…”)
-  mesaj:
-    "Bine ați venit! Ne bucurăm din suflet că sunteți aici, în timp ce ne pregătim pentru una dintre cele mai frumoase zile din viața noastră. Aici găsiți toate detaliile despre nuntă, iar mai jos ne puteți confirma prezența. Vă mulțumim pentru dragostea și sprijinul vostru și abia așteptăm să sărbătorim împreună această zi de neuitat.",
+  // Secțiunea de introducere: titlul și paragrafele
+  titluIntro: "Un moment mult așteptat",
+  mesaj: [
+    "Cu multă bucurie în suflet, ne pregătim pentru una dintre cele mai frumoase zile din viața noastră, o zi pe care ne dorim să o trăim alături de oamenii dragi.",
+    "Am adunat aici toate detaliile acestei zile speciale, pentru ca voi să ne puteți fi alături în cele mai frumoase momente.",
+    "Vă mulțumim că faceți parte din povestea noastră și abia așteptăm să sărbătorim împreună, să ne bucurăm și să creăm amintiri de neuitat!",
+  ],
 
   // „Povestea noastră”: fiecare element e un paragraf
   poveste: [
-    "Ne-am cunoscut într-o seară de vară, prin prieteni comuni, fără să bănuim că o simplă conversație avea să schimbe totul. Ce a început cu râsete și plimbări lungi s-a transformat într-o iubire construită pe prietenie, încredere și nenumărate aventuri.",
-    "De-a lungul anilor am sărbătorit împreună momentele importante, am descoperit locuri noi și ne-am sprijinit necondiționat. Fie că explorăm orășele pitorești, fie că ne bucurăm de dimineți liniștite, am găsit mereu acasă unul în celălalt.",
-    "Acum, înconjurați de oamenii pe care îi iubim cel mai mult, suntem nerăbdători să începem următorul capitol și să sărbătorim povestea care ne-a adus aici.",
+    "Povestea noastră a început într-o seară de noiembrie, în 2018, când întâmplarea a făcut ca două drumuri aparent fără nicio legătură să se întâlnească. Două orașe diferite, două lumi diferite, fără prieteni comuni și fără vreun motiv care să ne fi adus împreună. Și totuși, dintre atâtea posibilități, viața a ales să ne întâlnim.",
+    "Ceea ce a început cu zâmbete, conversații nesfârșite și plimbări lungi s-a transformat, firesc, într-o iubire construită pe prietenie, încredere și nenumărate aventuri.",
+    "De-a lungul anilor, am crescut împreună, am descoperit locuri noi, am împărtășit visuri și ne-am fost alături în fiecare etapă a vieții. De la călătorii prin locuri fermecătoare până la diminețile liniștite petrecute în doi, am descoperit că „acasă” nu este un loc, ci omul pe care îl ai alături.",
+    "Astăzi, întâlnirea aceea întâmplătoare ne aduce în fața unuia dintre cele mai frumoase momente ale vieții noastre. Cu sufletele pline de bucurie și înconjurați de oamenii dragi, suntem pregătiți să scriem următorul capitol al poveștii noastre.",
   ],
 
   // Fotografii (se afișează alb-negru). Pune pozele voastre în folderul
@@ -40,7 +45,7 @@ window.INVITATIE = {
   evenimente: [
     {
       titlu: "Cununia religioasă",
-      ora: "16:00",
+      ora: "17:30",
       loc: "Catedrala Ortodoxă „Sfânta Treime”",
       adresa: "Întorsura Buzăului, jud. Covasna",
       harta: "https://www.google.com/maps/search/?api=1&query=Catedrala+Ortodoxa+Sfanta+Treime+Intorsura+Buzaului",

@@ -16,7 +16,12 @@
   setAll("[data-city]", C.oras || "");
   setAll("[data-date-long]", dataLunga);
   setAll("[data-date-short]", dataScurta.replace(/\//g, "."));
-  setAll("[data-message]", C.mesaj);
+  if (C.titluIntro) setAll("[data-intro-title]", C.titluIntro);
+  [].concat(C.mesaj).forEach((text) => {
+    const para = document.createElement("p");
+    para.textContent = text;
+    $("[data-message]").appendChild(para);
+  });
   setAll("[data-rsvp-deadline]", C.rsvpPanaLa);
   document.title = `${C.mireasa} & ${C.mire} · Invitație de nuntă`;
 
@@ -104,6 +109,7 @@
 
   form.addEventListener("change", (e) => {
     if (e.target.name === "participare") ifYes.classList.toggle("hidden", e.target.value === "Nu");
+    if (e.target.name === "cazare") $(".if-cazare").classList.toggle("hidden", e.target.value !== "Da");
   });
 
   form.addEventListener("submit", async (e) => {
@@ -119,6 +125,7 @@
       fd.set("adulti", "0"); fd.set("copii", "0");
       fd.set("meniu", ""); fd.set("cazare", ""); fd.set("insotitori", "");
     }
+    if (fd.get("cazare") !== "Da") fd.set("nopti", "");
     fd.delete("website");
 
     const btn = form.querySelector("button");
@@ -134,6 +141,8 @@
         await new Promise((r) => setTimeout(r, 600));
       }
       form.querySelectorAll("label, fieldset, .if-yes, button").forEach((el) => (el.style.display = "none"));
+      const intro = $(".rsvp-intro");
+      if (intro) intro.style.display = "none";
       status.className = "form-status ok";
       status.textContent = fd.get("participare") === "Da"
         ? "Mulțumim! Abia așteptăm să sărbătorim împreună. ♡"
