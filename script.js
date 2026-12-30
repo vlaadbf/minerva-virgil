@@ -159,4 +159,52 @@
     status.className = "form-status err";
     status.textContent = msg;
   }
+
+  // ---------- Muzică de fundal ----------
+  // Browserele nu lasă muzica să pornească singură cu sunet, așa că pornește
+  // la prima atingere / click pe pagină. Butonul din colț o oprește sau o repornește.
+  (function music() {
+    const btn = $("#music-toggle");
+    if (!C.muzica || !btn) return;
+    const audio = new Audio(C.muzica);
+    audio.loop = true;
+    audio.preload = "auto";
+    audio.volume = C.volumMuzica ?? 0.5;
+    let userPaused = false;
+
+    const render = () => {
+      const playing = !audio.paused;
+      btn.classList.toggle("playing", playing);
+      btn.setAttribute("aria-pressed", String(playing));
+      btn.setAttribute("aria-label", playing ? "Oprește muzica" : "Pornește muzica");
+    };
+    const play = () => audio.play().then(render).catch(render);
+
+    audio.addEventListener("canplay", () => { btn.hidden = false; }, { once: true });
+    audio.addEventListener("error", () => btn.remove(), { once: true });
+    audio.addEventListener("play", render);
+    audio.addEventListener("pause", render);
+
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (audio.paused) { userPaused = false; play(); }
+      else { userPaused = true; audio.pause(); }
+    });
+
+    const firstTouch = (e) => {
+      if (e.target.closest && e.target.closest("#music-toggle")) return;
+      ["pointerdown", "keydown", "touchend"].forEach((t) => document.removeEventListener(t, firstTouch, true));
+      if (!userPaused && audio.paused) play();
+    };
+    ["pointerdown", "keydown", "touchend"].forEach((t) => document.addEventListener(t, firstTouch, true));
+
+    // Unele browsere (desktop) permit pornirea directă: încercăm.
+    play();
+
+    // Se oprește când pagina e în fundal și repornește la întoarcere.
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { if (!audio.paused) { audio.pause(); audio.dataset.resume = "1"; } }
+      else if (audio.dataset.resume) { delete audio.dataset.resume; if (!userPaused) play(); }
+    });
+  })();
 })();
