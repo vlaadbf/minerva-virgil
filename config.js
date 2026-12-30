@@ -70,6 +70,7 @@ window.INVITATIE = {
   // Lasă "" ca să nu existe muzică (butonul nu mai apare).
   muzica: "audio/melodie.mp3",
   volumMuzica: 0.5, // între 0 și 1
+  muzicaStart: 18, // secunda de la care pornește (și de la care reia după final)
 
   rsvpUrl: "https://script.google.com/macros/s/AKfycbz3P_a4MyIEpPThQ5OrQsl0dOzf4i7ECc3FotWgQnGSU1MvfHeWLVA1Ea2UYagnqd4Z5w/exec",
 };

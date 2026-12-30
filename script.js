@@ -167,8 +167,13 @@
     const btn = $("#music-toggle");
     if (!C.muzica || !btn) return;
     const audio = new Audio(C.muzica);
-    audio.loop = true;
+    const start = Number(C.muzicaStart) || 0;
     audio.preload = "auto";
+    audio.addEventListener("loadedmetadata", () => {
+      if (start && audio.currentTime < start) audio.currentTime = start;
+    }, { once: true });
+    // La final reia de la aceeași secundă, nu de la început.
+    audio.addEventListener("ended", () => { audio.currentTime = start; audio.play().catch(() => {}); });
     audio.volume = C.volumMuzica ?? 0.5;
     let userPaused = false;
 
