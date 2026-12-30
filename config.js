@@ -66,5 +66,11 @@ window.INVITATIE = {
 
   // Linkul Google Apps Script (vezi README, pasul 2).
   // Cât timp e gol, formularul funcționează în mod demo și nu salvează nimic.
+  // Muzica de fundal: pune fișierul în folderul audio/ și scrie aici calea.
+  // Lasă "" ca să nu existe muzică (butonul nu mai apare).
+  muzica: "audio/melodie.mp3",
+  volumMuzica: 0.5, // între 0 și 1
+  muzicaStart: 0, // secunda de la care pornește (melodia e deja tăiată de la secunda 18)
+
   rsvpUrl: "https://script.google.com/macros/s/AKfycbz3P_a4MyIEpPThQ5OrQsl0dOzf4i7ECc3FotWgQnGSU1MvfHeWLVA1Ea2UYagnqd4Z5w/exec",
 };
