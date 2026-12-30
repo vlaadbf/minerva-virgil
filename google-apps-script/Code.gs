@@ -4,7 +4,7 @@
  */
 const SHEET_NAME = "RSVP";
 // Apare când deschizi linkul /exec în browser: așa vezi ce versiune e publicată.
-const VERSIUNE = "v3 (fără însoțitori, cu nopți cazare)";
+const VERSIUNE = "v4 (fără însoțitori, cu nopți cazare)";
 const HEADERS = [
   "Data trimiterii", "Nume", "Participare", "Adulți", "Copii",
   "Meniu copil", "Cazare", "Nopți cazare", "Telefon", "Mesaj",
@@ -56,4 +56,29 @@ function clean_(v) {
   let s = String(v == null ? "" : v).trim().slice(0, 1000);
   if (/^[=+\-@]/.test(s)) s = "'" + s;
   return s;
+}
+
+/**
+ * O SINGURĂ DATĂ: repară rândurile scrise de scriptul vechi, care avea
+ * coloana „Însoțitori” și nu avea „Nopți cazare”. La ele, „Meniu copil” e gol,
+ * meniul a ajuns sub „Cazare”, iar cazarea sub „Nopți cazare”.
+ * Selectează funcția asta sus, lângă Run, și apasă Run. Rândurile corecte
+ * nu sunt atinse. Numărul de nopți nu a fost salvat de scriptul vechi, așa că
+ * la cine are „Cazare = Da” rămâne „?” de completat.
+ */
+function reparaRanduriVechi() {
+  const sheet = getSheet_();
+  const last = sheet.getLastRow();
+  if (last < 2) return;
+  const range = sheet.getRange(2, 6, last - 1, 3); // F: Meniu copil, G: Cazare, H: Nopți cazare
+  const values = range.getValues();
+  let reparate = 0;
+  const fixed = values.map(([f, g, h]) => {
+    const decalat = f === "" && (g === "Da" || g === "Nu") && (h === "Da" || h === "Nu");
+    if (!decalat) return [f, g, h];
+    reparate++;
+    return [g, h, h === "Da" ? "?" : ""];
+  });
+  range.setValues(fixed);
+  Logger.log("Rânduri reparate: " + reparate);
 }
